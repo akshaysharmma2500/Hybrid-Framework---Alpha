@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Pookie</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Comic Sans MS', 'Arial', sans-serif; background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 100%); display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 8px 32px rgba(255, 105, 180, 0.3); width: 100%; max-width: 450px; text-align: center; }
+        .logo-section { margin-bottom: 30px; }
+        .pookie-emoji { font-size: 80px; margin-bottom: 15px; display: inline-block; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        h1 { color: #FF69B4; font-size: 48px; margin-bottom: 5px; text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.2); }
+        .subtitle { color: #FF1493; font-size: 18px; margin-bottom: 10px; }
+        p { color: #C71585; margin-bottom: 25px; font-size: 14px; }
+        .form-group { margin-bottom: 15px; text-align: left; }
+        label { display: block; margin-bottom: 5px; color: #FF69B4; font-weight: bold; }
+        input[type="email"], input[type="password"] {
+            width: 100%; padding: 12px; border: 2px solid #FFB6C1; border-radius: 8px; font-size: 15px;
+            transition: all 0.3s; background: #FFF0F5;
+        }
+        input[type="email"]:focus, input[type="password"]:focus {
+            outline: none; border-color: #FF69B4; background: white; box-shadow: 0 0 8px rgba(255, 105, 180, 0.3);
+        }
+        button { 
+            width: 100%; padding: 12px; background: linear-gradient(135deg, #FF69B4, #FF1493); color: white; border: none; border-radius: 8px; 
+            font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: all 0.3s; box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+        }
+        button:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(255, 105, 180, 0.5); }
+        button:active { transform: translateY(0); }
+        .error { background: #ffebee; color: #c62828; padding: 12px; border-radius: 8px; margin-top: 15px; display: none; border-left: 4px solid #c62828; }
+        .success { background: #e8f5e9; color: #2e7d32; padding: 12px; border-radius: 8px; margin-top: 15px; display: none; border-left: 4px solid #2e7d32; }
+        .cute-pookie { font-size: 40px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-section">
+            <div class="pookie-emoji">🐰</div>
+            <h1>POOKIE</h1>
+            <p class="subtitle">~ Your Cute Login Portal ~</p>
+            <div class="cute-pookie">💕 🐰 💕</div>
+        </div>
+        
+        <p>Welcome back to Pookie! Log in to your account</p>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="pass">Password</label>
+                <input type="password" id="pass" name="pass" placeholder="Enter your password" required>
+            </div>
+            <button type="submit">🎀 Log In 🎀</button>
+        </form>
+        
+        <div id="error" class="error">❌ The password you've entered is incorrect.</div>
+        <div id="success" class="success">✅ Login successful! Welcome back to Pookie, cutie! 🐰💕</div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const errorDiv = document.getElementById('error');
+        const successDiv = document.getElementById('success');
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('pass').value;
+
+            // Valid credentials: admin@example.com / admin123
+            if (email === 'admin@example.com' && password === 'admin123') {
+                errorDiv.style.display = 'none';
+                successDiv.style.display = 'block';
+                setTimeout(() => alert('🎉 Welcome to Pookie! 🐰'), 1000);
+            } else {
+                successDiv.style.display = 'none';
+                errorDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
